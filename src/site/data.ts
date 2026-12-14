@@ -144,6 +144,7 @@ export const projects: Project[] = [
     body:
       "Resume parsing, weighted ATS scoring, semantic job matching with explanations, AI tailoring and skill-gap roadmaps, with subscriptions and scheduled jobs running underneath.",
     stack: ["Next.js", "OpenAI", "Prisma", "Razorpay"],
+    live: "https://talentsync.buildc3.tech/",
     glyph: "rings",
   },
   {
