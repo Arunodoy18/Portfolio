@@ -461,7 +461,7 @@ export const faqs = [
   },
   {
     q: "Is Arunodoy Banerjee open to internships or collaboration?",
-    a: "Yes. He is open to internships, collaborations and engineering roles, and is preparing for Google Summer of Code 2026. The best way to reach him is by email at arunodoybuildc3@gmail.com.",
+    a: "Yes. He is open to software and AI internships for 2027. The best way to reach him is by email at arunodoybuildc3@gmail.com.",
   },
   {
     q: "What is Zone by Arunodoy Banerjee?",
