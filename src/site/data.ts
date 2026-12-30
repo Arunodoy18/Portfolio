@@ -2,7 +2,7 @@ export const profile = {
   first: "ARUNODOY",
   last: "BANERJEE",
   role: "ENGINEER",
-  email: "barun4927@gmail.com",
+  email: "arunodoybuildc3@gmail.com",
   resume: "/Arunodoy_Banerjee_Resume.pdf",
   github: "https://github.com/Arunodoy18",
   linkedin: "https://www.linkedin.com/in/arunodoy-banerjee-214251342/",
@@ -461,7 +461,7 @@ export const faqs = [
   },
   {
     q: "Is Arunodoy Banerjee open to internships or collaboration?",
-    a: "Yes. He is open to internships, collaborations and engineering roles, and is preparing for Google Summer of Code 2026. The best way to reach him is by email at barun4927@gmail.com.",
+    a: "Yes. He is open to internships, collaborations and engineering roles, and is preparing for Google Summer of Code 2026. The best way to reach him is by email at arunodoybuildc3@gmail.com.",
   },
   {
     q: "What is Zone by Arunodoy Banerjee?",

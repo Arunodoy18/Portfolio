@@ -169,7 +169,7 @@ portfolio/
 
 ## 📬 Get In Touch
 
-- **Email:** barun4927@gmail.com
+- **Email:** arunodoybuildc3@gmail.com
 - **LinkedIn:** [arunodoy-banerjee](https://www.linkedin.com/in/arunodoy-banerjee-214251342/)
 - **GitHub:** [@Arunodoy18](https://github.com/Arunodoy18)
 - **Phone:** +91 9864446805
