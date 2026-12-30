@@ -49,6 +49,13 @@
     X-Robots-Tag = "noindex, noarchive"
     Content-Disposition = "inline; filename=\"Arunodoy_Banerjee_Resume.pdf\""
 
+# linked from the resume; carries a signature and contact details: keep it out of search results
+[[headers]]
+  for = "/IIT_Guwahati_Internship_Certificate.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, noarchive"
+    Content-Disposition = "inline; filename=\"IIT_Guwahati_Internship_Certificate.pdf\""
+
 # one address per page: the .html copies point at the clean URLs
 [[redirects]]
   from = "/index.html"
