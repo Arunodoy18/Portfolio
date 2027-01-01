@@ -42,7 +42,7 @@ jobs:
       - name: Validate fallback text layer
         run: |
           grep -q "className=\"sr-only\"" src/app/page.tsx
-          grep -q "GSoC 2026" src/app/page.tsx
+          grep -q "2027 internships" src/app/page.tsx
 
       - name: Lint
         run: npm run lint

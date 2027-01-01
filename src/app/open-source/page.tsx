@@ -40,7 +40,8 @@ export default function OpenSourcePage() {
         }}
       />
       <p className="mb-8 max-w-[60ch] text-[15px] leading-relaxed text-ink/80">
-        I am preparing for GSoC 2026, with a focus on developer tooling, reliability and contributor onboarding. Everything below
+        I am open to 2027 internships in machine learning, AI engineering, backend and sports analytics, and my open-source work
+        focuses on developer tooling, reliability and contributor onboarding. Everything below
         has its source on <a className="underline" href={profile.github}>GitHub</a>.
       </p>
       <ul className="grid gap-px bg-ink/15 sm:grid-cols-2">

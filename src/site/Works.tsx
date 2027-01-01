@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Glyph from "./Glyph";
 import { Wormhole } from "./Notes";
-import { projects, type Project, webp } from "./data";
+import { projectDetails, projects, type Project, webp } from "./data";
 
 const KINDS = ["All", "App", "Extension", "Platform", "System", "Agent"] as const;
 
@@ -86,7 +86,7 @@ function Entry({ p, i, index }: { p: Project; i: number; index: number }) {
             <span>
               {String(index + 1).padStart(2, "0")} · {p.kind.toUpperCase()} · {p.year}
             </span>
-            <span>{p.live ? "LIVE" : "SOURCE"}</span>
+            <span>{p.live ? "LIVE" : p.code ? "SOURCE" : projectDetails[p.slug]?.category === "ResearchProject" ? "RESEARCH" : ""}</span>
           </div>
           <h3 className="mt-5 font-serif text-[clamp(34px,3.6vw,60px)] italic font-light leading-none tracking-[-0.02em]">{p.name}</h3>
           <p className="mt-3 max-w-[44ch] font-serif text-[15px] leading-snug text-paper/90">{p.line}</p>

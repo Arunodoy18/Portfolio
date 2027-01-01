@@ -5,7 +5,7 @@ export const profile = {
   email: "arunodoybuildc3@gmail.com",
   resume: "/Arunodoy_Banerjee_Resume.pdf",
   github: "https://github.com/Arunodoy18",
-  linkedin: "https://www.linkedin.com/in/arunodoy-banerjee-214251342/",
+  linkedin: "https://www.linkedin.com/in/arunodoy-banerjee/",
   leetcode: "https://leetcode.com/u/Arunodoy_45/",
   place: "Rangpo, Sikkim, India",
   placeShort: "RANGPO",
@@ -47,13 +47,36 @@ export const projects: Project[] = [
     glyph: "rings",
   },
   {
+    slug: "blastradius",
+    name: "Blastradius",
+    kind: "System",
+    year: "2026",
+    line: "Stops AI coding agents from doing damage you can't undo.",
+    body:
+      "An open-source safety layer written in Go that runs as the pre-tool hook for Claude Code and Codex CLI. Before a command or file edit runs, it checks whether it can be undone, and blocks or asks first on things like home-folder wipes, secret reads and terraform destroy. Pre-alpha.",
+    stack: ["Go", "Claude Code hooks", "Codex CLI", "Git"],
+    code: "https://github.com/Arunodoy18/Blastradius",
+    glyph: "diamond",
+  },
+  {
+    slug: "playtrace",
+    name: "PLAYTRACE",
+    kind: "System",
+    year: "2026",
+    line: "How much of a football team's playbook can we recover from incomplete tracking data?",
+    body:
+      "Early research on SkillCorner Open Data: seven Auckland FC matches from the 2024–25 A-League. The first experiment is a negative result, and the second found one movement pattern that holds up against shuffled comparisons.",
+    stack: ["Python", "scikit-learn", "Tracking data"],
+    glyph: "grid",
+  },
+  {
     slug: "cadence",
     name: "Cadence",
     kind: "App",
     year: "2026",
     line: "Duolingo builds a habit. Cadence builds a speaker.",
     body:
-      "A language-learning app built around talking, not tapping. Real conversations with an AI partner, neural voices, speech-to-text and pronunciation scoring on every sentence, shipped as a native Android app with a Next.js API behind it.",
+      "A language-learning app built around talking, not tapping, in more than 35 languages. Real conversations with an AI partner, neural voices, speech-to-text and pronunciation scoring on every sentence, shipped as a native Android app with a Next.js API behind it.",
     stack: ["Next.js", "Capacitor", "Azure Speech", "Whisper", "Neon Postgres"],
     live: "https://cadence.buildc3.tech/",
     code: "https://github.com/Arunodoy18/Cadence",
@@ -201,10 +224,10 @@ export const projects: Project[] = [
 export const practice = {
   title: "BACKEND ENGINEERING & AI SYSTEMS",
   groups: [
-    { label: "Languages", items: ["Java", "Python", "TypeScript", "C / C++", "SQL", "Kotlin"] },
+    { label: "Languages", items: ["Java", "Python", "TypeScript", "Go", "C / C++", "SQL", "Kotlin"] },
     { label: "Frameworks", items: ["Spring Boot", "FastAPI", "Next.js", "React", "Node.js", "Compose"] },
     { label: "Systems", items: ["Postgres", "Redis", "Celery", "Docker", "Azure", "GCP"] },
-    { label: "AI", items: ["LLMs", "RAG", "MCP", "Whisper", "Agents", "n8n"] },
+    { label: "AI", items: ["PyTorch", "LLMs", "RAG", "MCP", "Whisper", "Agents", "n8n"] },
   ],
 };
 
@@ -261,15 +284,17 @@ export const taste = [
 /** Facts for each project page, taken from the projects' own READMEs. Used by /projects/[slug] and the structured data. */
 /** Meta descriptions, written to fit a search snippet (about 150 characters). */
 export const metaDescriptions: Record<string, string> = {
-  home: "Arunodoy Banerjee: backend & AI engineer from Sikkim, India. Founder of Zone, an offline mesh app. Android apps, AI tools and extensions.",
-  about: "Who Arunodoy Banerjee is: founder of Zone, AI automation developer at buildc3.tech, CS (AI & ML) student at SMIT, Sikkim. Experience and skills.",
-  projects: "13 projects by Arunodoy Banerjee: Zone, Cadence, Nura, Meow AI, Nakung AI, LeadRadar and more, from Android apps to AI tools.",
+  home: "Arunodoy Banerjee: backend & AI engineer from Sikkim, India. Founder of Zone, IIT Guwahati winter intern. AI safety tools and Android apps.",
+  about: "Arunodoy Banerjee: founder of Zone, IIT Guwahati winter intern, AI automation developer at buildc3.tech, CS (AI & ML) student at SMIT.",
+  projects: "15 projects by Arunodoy Banerjee: Zone, Blastradius, PLAYTRACE, Cadence, Nura, Meow AI and more, from Android apps to AI research.",
   contact: "Contact Arunodoy Banerjee for internships, collaborations and engineering roles: email, GitHub, LinkedIn, LeetCode and resume.",
-  "open-source": "Open-source work by Arunodoy Banerjee on GitHub: Zone, Cadence, Nura, Meow AI, Nakung AI, RedZone and more.",
+  "open-source": "Open-source work by Arunodoy Banerjee on GitHub: Blastradius, Zone, Cadence, Nura, Meow AI, Nakung AI, RedZone and more.",
   notes: "Short notes by Arunodoy Banerjee on building software for offline India, AI tutoring, code review and more.",
   privacy: "Privacy at aruno.buildc3.tech: no analytics, no tracking cookies. What the site stores in your browser and why.",
+  blastradius: "Blastradius is an open-source Go safety layer for Claude Code and Codex CLI that blocks or asks first before commands you can't undo.",
+  playtrace: "PLAYTRACE is early research on SkillCorner tracking data: how much of a football team's playbook can be recovered, negative results included.",
   zone: "Zone is an offline Android app: phones relay a 31-byte SOS over a Bluetooth mesh when towers fail. Incubated at AIC-SMUTBI.",
-  cadence: "Cadence is a speaking-first language app for Indian languages: real AI conversation and pronunciation scoring. 200+ active users.",
+  cadence: "Cadence is a speaking-first language app in 35+ languages: real AI conversation and pronunciation scoring. 200+ active users.",
   nura: "Nura (DietBuddy) is an Android nutrition tracker: log meals by photo, barcode or voice, with child-safe targets. 100+ users.",
   meow: "Meow AI is a Chrome extension that adapts to the page: PR review on GitHub, hint-first DSA help on LeetCode, and more.",
   nakung: "Nakung AI is a Chrome extension that tutors you on LeetCode with Socratic hints or a FAANG-style mock interviewer.",
@@ -298,13 +323,37 @@ export const projectDetails: Record<string, { platform: string; category: string
       "Built for Avinya 2026, problem statements on ground-zero communication blackout and post-disaster information fog.",
     ],
   },
+  blastradius: {
+    platform: "CLI",
+    category: "DeveloperApplication",
+    facts: [
+      "An open-source safety layer written in Go. It runs as the pre-tool hook for Claude Code and Codex CLI, and checks whether each command or file edit can be undone before it runs.",
+      "It blocks or asks first on things like home-folder wipes, secret reads and terraform destroy.",
+      "Sees through wrappers, base64-hidden commands and scripts written to disk.",
+      "Takes snapshots, has an undo command and keeps an audit log.",
+      "In its own benchmark it stops or flags 8 of 10 replayed public incidents and all 73 evasion rewrites, and lets all 86 everyday commands through.",
+      "Status: pre-alpha.",
+    ],
+  },
+  playtrace: {
+    platform: "Python",
+    category: "ResearchProject",
+    facts: [
+      "Early research on SkillCorner Open Data: seven Auckland FC matches from the 2024–25 A-League.",
+      "Experiment 01, a negative result: similarity search matched the phase label 51.7% of the time, below the 53.6% from always guessing the most common phase.",
+      "Experiment 02: 285 three-player sequences gave six candidate movement patterns. Only one stood out against both shuffled comparisons: two supporting players moving towards the ball carrier's flank.",
+      "Limits: only two held-out matches, and it works from existing tracking data, not raw video.",
+      "Built on SkillCorner Open Data, with credit to PySport.",
+    ],
+  },
   cadence: {
     platform: "Android",
     category: "EducationalApplication",
     facts: [
       "A language-learning app built around speaking: \"Duolingo builds a habit. Cadence builds a speaker.\"",
       "Conversation with an AI partner from the first lesson, with gentle corrections on every sentence.",
-      "Indian languages including Hindi, Marathi, Gujarati, Assamese, Malayalam and Kannada.",
+      "More than 35 languages, including Hindi, Marathi, Gujarati, Assamese, Malayalam and Kannada.",
+      "In closed testing on Google Play.",
       "Neural text-to-speech voices, speech-to-text with Whisper, and pronunciation scoring with Azure Pronunciation Assessment.",
       "A native Android app (Capacitor) whose screens ship inside the APK; only sign-in, conversation, speech and progress sync use the network.",
       "The API runs on Next.js with a Neon Postgres database, and the APK is rebuilt automatically on every push.",
@@ -437,11 +486,11 @@ export const projectDetails: Record<string, { platform: string; category: string
 export const faqs = [
   {
     q: "Who is Arunodoy Banerjee?",
-    a: "Arunodoy Banerjee is a backend and AI software engineer from India, the founder of Zone, an AI automation developer at buildc3.tech, and a Computer Science (AI & ML) student at Sikkim Manipal Institute of Technology. He builds offline-first Android apps, AI developer tools, browser extensions and the systems underneath them.",
+    a: "Arunodoy Banerjee is a backend and AI software engineer from India, the founder of Zone, an AI automation developer at buildc3.tech, a winter intern at the Indian Institute of Technology Guwahati (Dec 2026 – Jan 2027), and a Computer Science (AI & ML) student at Sikkim Manipal Institute of Technology. He builds offline-first Android apps, AI developer tools, browser extensions and the systems underneath them.",
   },
   {
     q: "What has Arunodoy Banerjee built?",
-    a: "His projects include Zone, an offline Bluetooth mesh network for disasters; Cadence, a speaking-first language-learning app; Nura, family nutrition tracking on Android; Meow AI and Nakung AI, Chrome extensions for developers; Your-Reviewer, AI code review with your own model; RedZone, hazard and relocation planning for Sikkim; and Vaayu, a carbon-footprint platform.",
+    a: "His projects include Zone, an offline Bluetooth mesh network for disasters; Blastradius, an open-source safety layer that stops AI coding agents from running commands that cannot be undone; PLAYTRACE, early research on recovering football playbooks from tracking data; Cadence, a speaking-first language-learning app; Nura, family nutrition tracking on Android; Meow AI and Nakung AI, Chrome extensions for developers; Your-Reviewer, AI code review with your own model; RedZone, hazard and relocation planning for Sikkim; and Vaayu, a carbon-footprint platform.",
   },
   {
     q: "What has Arunodoy Banerjee achieved?",
@@ -449,11 +498,11 @@ export const faqs = [
   },
   {
     q: "Where does Arunodoy Banerjee work?",
-    a: "He is an AI automation developer at buildc3.tech (since 2025), designing LLM-powered automation for lead handling, outreach and developer productivity, and the founder of Zone, an offline disaster-communication app.",
+    a: "He is a winter intern at the Indian Institute of Technology Guwahati (Dec 2026 – Jan 2027), in the Department of Electronics and Electrical Engineering, working on deep-learning methods that verify users from their mouse movements. He is also an AI automation developer at buildc3.tech (since 2025), designing LLM-powered automation for lead handling, outreach and developer productivity, and the founder of Zone, an offline disaster-communication app.",
   },
   {
     q: "What does Arunodoy Banerjee work with?",
-    a: "Python, Java, Kotlin, TypeScript, JavaScript, C++ and SQL; Spring Boot, FastAPI, Next.js, React, Node.js and Jetpack Compose; PostgreSQL, Supabase, Neon, Redis and Docker on Azure, Vercel and Netlify; and LLMs, RAG, vector embeddings, prompt engineering, MCP and agents.",
+    a: "Python, Go, Java, Kotlin, TypeScript, JavaScript, C++ and SQL; Spring Boot, FastAPI, Next.js, React, Node.js and Jetpack Compose; PostgreSQL, Supabase, Neon, Redis and Docker on Azure, Vercel and Netlify; PyTorch for deep learning; and LLMs, RAG, vector embeddings, prompt engineering, MCP and agents.",
   },
   {
     q: "Where is Arunodoy Banerjee based?",
@@ -461,7 +510,7 @@ export const faqs = [
   },
   {
     q: "Is Arunodoy Banerjee open to internships or collaboration?",
-    a: "Yes. He is open to software and AI internships for 2027. The best way to reach him is by email at arunodoybuildc3@gmail.com.",
+    a: "Yes. He is open to 2027 internships in machine learning, AI engineering, backend and sports analytics. The best way to reach him is by email at arunodoybuildc3@gmail.com.",
   },
   {
     q: "What is Zone by Arunodoy Banerjee?",
@@ -471,6 +520,17 @@ export const faqs = [
 
 /** From the resume: roles and recognition, shown on /about and used in structured data. */
 export const experience = [
+  {
+    role: "Winter Intern",
+    org: "Indian Institute of Technology Guwahati",
+    href: "/IIT_Guwahati_Internship_Certificate.pdf",
+    when: "Dec 2026 – Jan 2027",
+    where: "Guwahati, Assam",
+    points: [
+      "Research internship in the Department of Electronics and Electrical Engineering, supervised by Dr. Suresh Sundaram, on deep-learning methods that verify users from their mouse movements.",
+      "Rebuilt the method from a 2026 Computer Networks paper in PyTorch, then implemented seven published methods and compared them on two public datasets with the same time-ordered split.",
+    ],
+  },
   {
     role: "Founder",
     org: "Zone",

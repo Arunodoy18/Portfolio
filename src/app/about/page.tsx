@@ -59,7 +59,9 @@ export default function AboutPage() {
             <Link className="underline" href="/projects/cadence">Cadence</Link>, a speaking-first language app;{" "}
             <Link className="underline" href="/projects/nura">Nura</Link>, family nutrition on Android; and two Chrome extensions for
             developers, <Link className="underline" href="/projects/meow">Meow AI</Link> and{" "}
-            <Link className="underline" href="/projects/nakung">Nakung AI</Link>. All {projects.length} are on the{" "}
+            <Link className="underline" href="/projects/nakung">Nakung AI</Link>. Newer work:{" "}
+            <Link className="underline" href="/projects/blastradius">Blastradius</Link>, an open-source safety layer for AI coding agents, and{" "}
+            <Link className="underline" href="/projects/playtrace">PLAYTRACE</Link>, early research on football tracking data. All {projects.length} are on the{" "}
             <Link className="underline" href="/projects">projects page</Link>.
           </p>
           <p>
@@ -70,7 +72,7 @@ export default function AboutPage() {
           </p>
           <p>
             I study Computer Science (AI &amp; ML) at Sikkim Manipal Institute of Technology, {profile.years}, contribute to open source
-            and am preparing for GSoC 2026.
+            and am open to 2027 internships in machine learning, AI engineering, backend and sports analytics.
           </p>
         </div>
         <figure>

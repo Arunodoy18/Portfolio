@@ -19,7 +19,8 @@ export default function Home() {
           <h1>Arunodoy Banerjee — Software Engineer (Backend &amp; AI)</h1>
           <p>
             {profile.first} {profile.last} is a backend-focused software engineer from {profile.place}, studying Computer
-            Science (AI &amp; ML) at Sikkim Manipal Institute of Technology and preparing for GSoC 2026.
+            Science (AI &amp; ML) at Sikkim Manipal Institute of Technology and open to 2027 internships in machine learning, AI
+            engineering, backend and sports analytics.
           </p>
           <ul>
             {projects.map((p) => (

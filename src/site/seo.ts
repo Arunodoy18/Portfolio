@@ -12,7 +12,7 @@ export const websiteId = `${siteUrl}/#website`;
 export const fullName = "Arunodoy Banerjee";
 export const jobTitle = "Software Engineer (Backend & AI)";
 export const shortBio =
-  "Arunodoy Banerjee is a backend and AI software engineer from India: founder of Zone, an incubated offline disaster-communication app, an AI automation developer at buildc3.tech, and a Computer Science (AI & ML) student at Sikkim Manipal Institute of Technology.";
+  "Arunodoy Banerjee is a backend and AI software engineer from India: founder of Zone, an incubated offline disaster-communication app, a winter intern at IIT Guwahati, an AI automation developer at buildc3.tech, and a Computer Science (AI & ML) student at Sikkim Manipal Institute of Technology.";
 
 export const sameAs = [profile.github, profile.linkedin, profile.leetcode];
 
@@ -56,10 +56,14 @@ export const personSchema = {
     "Model Context Protocol",
     "Browser extensions",
     "Disaster management technology",
+    "Deep learning",
+    "AI agent safety",
+    "Sports analytics",
     ...practice.groups.flatMap((g) => g.items),
   ],
   sameAs,
   worksFor: [
+    { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Guwahati", url: "https://www.iitg.ac.in", description: "Winter Intern, Department of Electronics and Electrical Engineering, Dec 2026 – Jan 2027" },
     { "@type": "Organization", name: "buildc3.tech", url: "https://buildc3.tech", description: "AI Automation Developer, 2025 – present" },
     { "@id": `${siteUrl}/#zone` },
   ],

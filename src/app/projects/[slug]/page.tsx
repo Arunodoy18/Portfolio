@@ -16,6 +16,8 @@ type Params = { params: Promise<{ slug: string }> };
 // short, search-shaped titles (Google shows about 60 characters)
 const seoTitle: Record<string, string> = {
   zone: "Zone — Offline Bluetooth Mesh App",
+  blastradius: "Blastradius — AI Coding Agent Safety",
+  playtrace: "PLAYTRACE — Football Tracking Research",
   cadence: "Cadence — Speaking-First Language App",
   nura: "Nura — Family Nutrition Tracker App",
   meow: "Meow AI — AI Copilot Chrome Extension",
@@ -32,8 +34,10 @@ const seoTitle: Record<string, string> = {
 
 const kindLabel = { App: "app", Extension: "browser extension", Platform: "platform", System: "system", Agent: "AI agent" } as const;
 
-/** "an Android app", "a Chrome browser extension", "a web platform" */
-function describe(kind: keyof typeof kindLabel, platform?: string) {
+/** "an Android app", "a Chrome browser extension", "a web platform", "a research project", "a command-line tool" */
+function describe(kind: keyof typeof kindLabel, platform?: string, category?: string) {
+  if (category === "ResearchProject") return "a research project";
+  if (platform === "CLI") return "a command-line tool";
   const phrase = `${platform && platform !== "Web" ? `${platform.split(",")[0]} ` : platform === "Web" ? "web " : ""}${kindLabel[kind]}`;
   return `${/^[aeiou]/i.test(phrase) ? "an" : "a"} ${phrase}`;
 }
@@ -44,7 +48,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   const d = projectDetails[slug];
   const title = seoTitle[slug] ?? `${p.name} — ${p.line.replace(/\.$/, "")}`;
-  const description = metaDescriptions[slug] ?? `${p.name} is ${describe(p.kind, d?.platform)} by ${fullName}. ${p.line}`;
+  const description = metaDescriptions[slug] ?? `${p.name} is ${describe(p.kind, d?.platform, d?.category)} by ${fullName}. ${p.line}`;
   const image = p.image ? `${siteUrl}${p.image}` : `${siteUrl}/og.jpg`;
   return {
     title,
@@ -64,22 +68,24 @@ export default async function ProjectPage({ params }: Params) {
   const others = projects.filter((x) => x.slug !== slug);
 
   const qa = [
-    { q: `What is ${p.name}?`, a: `${p.name} is ${describe(p.kind, d?.platform)} built by ${fullName}. ${p.line} ${p.body}` },
+    { q: `What is ${p.name}?`, a: `${p.name} is ${describe(p.kind, d?.platform, d?.category)} built by ${fullName}. ${p.line} ${p.body}` },
     { q: `What is ${p.name} built with?`, a: `${p.name} is built with ${p.stack.join(", ")}.` },
     ...(p.live || p.code
       ? [{ q: `Where can I try ${p.name} or read its code?`, a: [p.live && `You can try it at ${p.live}.`, p.code && `The source is on GitHub at ${p.code}.`].filter(Boolean).join(" ") }]
       : []),
   ];
 
+  // research has no download or price: describe it as a piece of work, not an app
+  const research = d?.category === "ResearchProject";
   const app = {
-    "@type": p.code && !p.live ? "SoftwareSourceCode" : "SoftwareApplication",
+    "@type": research ? "CreativeWork" : p.code && !p.live ? "SoftwareSourceCode" : "SoftwareApplication",
     "@id": `${projectUrl(slug)}#software`,
     name: p.name,
     description: `${p.line} ${p.body}`,
     url: p.live ?? projectUrl(slug),
     ...(p.code ? { codeRepository: p.code } : {}),
     ...(p.image ? { image: `${siteUrl}${p.image}`, screenshot: `${siteUrl}${p.image}` } : {}),
-    ...(d && !(p.code && !p.live) ? { applicationCategory: d.category, operatingSystem: d.platform, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } } : {}),
+    ...(d && !research && !(p.code && !p.live) ? { applicationCategory: d.category, operatingSystem: d.platform, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } } : {}),
     ...(p.code && !p.live ? { programmingLanguage: p.stack.slice(0, 3) } : {}),
     keywords: p.stack.join(", "),
     dateCreated: p.year,
@@ -149,7 +155,7 @@ export default async function ProjectPage({ params }: Params) {
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <dt className="text-ink/65">TYPE</dt>
             <dd>{p.kind.toUpperCase()}</dd>
-            {d && (
+            {d && !research && (
               <>
                 <dt className="text-ink/65">RUNS ON</dt>
                 <dd>{d.platform.toUpperCase()}</dd>

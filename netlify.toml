@@ -154,6 +154,18 @@
   force = true
 
 [[redirects]]
+  from = "/projects/blastradius.html"
+  to = "/projects/blastradius"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/playtrace.html"
+  to = "/projects/playtrace"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/projects/leadradar.html"
   to = "/projects/leadradar"
   status = 301

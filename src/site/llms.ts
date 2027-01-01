@@ -60,7 +60,7 @@ ${shortBio}
 - Role: ${jobTitle}
 - Based in: ${profile.place}
 - Education: ${profile.school}, ${profile.years}
-- Open to: internships, collaborations and engineering roles; preparing for GSoC 2026
+- Open to: 2027 internships in machine learning, AI engineering, backend and sports analytics
 ${links.replace(/^- /gm, "- ")}
 
 ## Experience
